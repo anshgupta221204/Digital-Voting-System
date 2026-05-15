@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SecureVote</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">Secure<span>Vote</span> <span class="badge bg-danger ms-2" style="font-size: 0.5em; vertical-align: middle;">ADMIN</span></a>
+            <div class="d-flex align-items-center">
+                <span class="me-3 text-muted fw-semibold" id="adminNameDisplay">Welcome, Admin</span>
+                <button class="btn btn-outline-danger btn-sm" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in mb-5">
+        <div class="row">
+            <!-- Sidebar / Management Column -->
+            <div class="col-lg-4">
+                <div class="glass-card p-4 mb-4">
+                    <h4 class="fw-bold mb-4">Create Election</h4>
+                    <form id="createElectionForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Title</label>
+                            <input type="text" class="form-control" id="electionTitle" required placeholder="e.g. Presidential 2026">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Start Date</label>
+                            <input type="datetime-local" class="form-control" id="startDate" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold">End Date</label>
+                            <input type="datetime-local" class="form-control" id="endDate" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Create Election</button>
+                    </form>
+                </div>
+
+                <div class="glass-card p-4">
+                    <h4 class="fw-bold mb-4">Add Candidate</h4>
+                    <form id="addCandidateForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Select Election</label>
+                            <select class="form-select border-1" id="candidateElectionId" required style="border-radius: 8px;">
+                                <option value="" disabled selected>Choose election...</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Full Name</label>
+                            <input type="text" class="form-control" id="candidateName" required placeholder="e.g. Jane Doe">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold">Party Name</label>
+                            <input type="text" class="form-control" id="candidateParty" required placeholder="e.g. Justice Party">
+                        </div>
+                        <button type="submit" class="btn btn-dark w-100">Add Candidate</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Management / Results Column -->
+            <div class="col-lg-8">
+                <div class="glass-card p-4">
+                    <h4 class="fw-bold mb-4">Election Management & Results</h4>
+                    <div id="resultsContainer">
+                        <!-- Elections will load here -->
+                        <div class="text-center p-5 text-muted">
+                            Loading current elections and stats...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
